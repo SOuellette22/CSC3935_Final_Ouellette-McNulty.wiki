@@ -1,9 +1,3 @@
-Along with the minimal specifications above, every project must come with a document
-that describes the protocol you implement in detail. Be sure to describe the messages and
-their fields. Further discuss what transport layer protocol you chose and why. This should
-be no more than 5 to 10 pages, double-spaced with lots of protocol diagrams. Please place
-this document in source control.
-
 # Description of Protocol
 
 The Real‑Time Streaming Protocol (RTSP) is an application‑layer network protocol designed to control the delivery of multimedia streams such as audio and video. RTSP works much like a “remote control” for streaming servers where clients send text‑based commands like play, pause, record, and teardown to manage sessions with the server. This protocol is session‑oriented: when a client sets up a stream, the server issues a Session ID that must be included in all subsequent requests. 
