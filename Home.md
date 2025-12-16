@@ -116,6 +116,22 @@ Common headers that appear across the different messages include CSeq (command s
    Session: <session_id>
    ```
 
+### Data
+- This allows the client and server to send data back and forth to each other.
+- This is used during the recording and playing of music from the client to the server and from the server to the client, respectively. The header section is either DATA or END, depending on whether it contains data or marks the end of the stream.
+   ```
+   C -> S
+   DATA <header> RSTP/1.0
+   CSeq: x
+   Session: <session_id>
+   
+   ------------------------------
+   S -> C
+   DATA <header> RSTP/1.0
+   CSeq: x
+   Session: <session_id>
+   ```
+
 ### Teardown
  - This allows a client to tear down a session with the given server.
  - Ends the session and frees server resources. Requires CSeq and Session to ensure the correct session is terminated, with the server confirming via 200 OK.
@@ -167,7 +183,7 @@ sequenceDiagram
     Client->>Server: PLAY
     Server->>Client: 200 OK
     loop During Playback
-        Server->>Client: Data Messages (media stream)
+        Server->>Client: DATA Messages (media stream)
     end
 
     Note over Client,Server: Pause Playback
@@ -178,8 +194,9 @@ sequenceDiagram
     Client->>Server: PLAY
     Server->>Client: 200 OK
     loop During Playback
-        Server->>Client: Data Messages (media stream)
+        Server->>Client: DATA Messages (media stream)
     end
+    Server->>Client: END Messages
 
     Note over Client,Server: Session Termination
     Client->>Server: TEARDOWN
@@ -201,8 +218,9 @@ sequenceDiagram
     Client->>Server: RECORD
     Server->>Client: 200 OK
     loop During Recording
-        Client->>Server: Data Messages (media upload)
+        Client->>Server: DATA Messages (media upload)
     end
+    Client->>Server: END Messages
 
     Note over Client,Server: Session Termination
     Client->>Server: TEARDOWN
